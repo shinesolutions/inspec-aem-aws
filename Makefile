@@ -1,7 +1,9 @@
-# Run InSpec through Bundler when the bundle is installed (make deps creates Gemfile.lock),
-# e.g. in aem-test-suite. Otherwise use the inspec on the PATH: the aem-aws-stack-provisioner
-# scripts run these targets on AEM instances, which only have the AMI's own gems and no bundle.
-INSPEC ?= $(if $(wildcard Gemfile.lock),bundle exec inspec,inspec)
+# Run InSpec through Bundler when make deps has installed the bundle into vendor/bundle,
+# e.g. in aem-test-suite, which runs make clean deps in its copy. Otherwise use the inspec on
+# the PATH: the aem-aws-stack-provisioner readiness script runs these targets on AEM instances,
+# which only have the AMI's own gems and no bundle. Gemfile.lock is committed, so it's no sign
+# of an installed bundle.
+INSPEC ?= $(if $(wildcard vendor/bundle),bundle exec inspec,inspec)
 
 ci: clean deps lint
 

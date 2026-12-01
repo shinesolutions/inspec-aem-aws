@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Fixed
 - Fix CI for Dependabot pull requests, which get no Actions secrets: check out with the workflow's read-only GITHUB_TOKEN instead of a secret token
+- Fix the InSpec targets using bundle exec on AEM instances once Gemfile.lock is committed: use Bundler only when make deps has installed the bundle into vendor/bundle
 
 ### Changed
 - Commit Gemfile.lock and stop `make clean` deleting it, so `make deps` installs the committed gem versions, including Dependabot's lock file fixes
